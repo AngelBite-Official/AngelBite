@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AngelBite — Minecraft</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(126, 42, 255, 0.18), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(157, 70, 255, 0.13), transparent 30%),
+        #050508;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Звёзды */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#b980ff 1px, transparent 1px);
+    background-size: 90px 90px, 140px 140px;
+    background-position: 10px 20px, 50px 80px;
+    opacity: 0.35;
+    z-index: -1;
+}
+
+/* Навигация */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 5, 8, 0.78);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(160, 80, 255, 0.25);
+    z-index: 100;
+}
+
+.logo {
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+    text-shadow: 0 0 15px #8d42ff;
+}
+
+.logo span {
+    color: #9d5cff;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a966ff;
+    text-shadow: 0 0 12px #8c3cff;
+}
+
+/* Главный экран */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 60px;
+}
+
+.badge {
+    border: 1px solid #8f4cff;
+    padding: 8px 18px;
+    border-radius: 30px;
+    color: #c9a5ff;
+    font-size: 11px;
+    margin-bottom: 25px;
+    box-shadow: 0 0 20px rgba(142, 68, 255, 0.25);
+}
+
+.hero h1 {
+    font-size: clamp(45px, 9vw, 95px);
+    letter-spacing: 5px;
+    background: linear-gradient(90deg, #fff, #a35cff, #fff);
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(151, 71, 255, 0.35);
+}
+
+.hero p {
+    margin-top: 20px;
+    max-width: 650px;
+    color: #aaa;
+    line-height: 1.8;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+.button {
+    margin-top: 35px;
+    padding: 15px 30px;
+    border-radius: 10px;
+    background: #7c35d9;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    box-shadow: 0 0 30px rgba(124, 53, 217, 0.45);
+    transition: 0.3s;
+}
+
+.button:hover {
+    transform: translateY(-4px);
+    background: #934dff;
+    box-shadow: 0 0 45px rgba(147, 77, 255, 0.65);
+}
+
+/* Секции */
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 100px 25px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+}
+
+.section-title p {
+    color: #777;
+    margin-top: 12px;
+    font-family: Arial, sans-serif;
+}
+
+/* Карточки */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 30px;
+    background: rgba(15, 15, 22, 0.8);
+    border: 1px solid rgba(150, 75, 255, 0.25);
+    border-radius: 16px;
+    transition: 0.3s;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #914cff;
+    box-shadow: 0 0 30px rgba(137, 60, 255, 0.22);
+}
+
+.card h3 {
+    color: #b477ff;
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.card p,
+.card li {
+    color: #aaa;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+.card ul {
+    padding-left: 20px;
+}
+
+/* Статус */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #baffd0;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #6dff9c;
+    box-shadow: 0 0 12px #6dff9c;
+}
+
+/* Футер */
+footer {
+    text-align: center;
+    padding: 35px;
+    border-top: 1px solid rgba(160, 80, 255, 0.2);
+    color: #666;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* Телефон */
+@media (max-width: 700px) {
+    nav {
+        padding: 17px 20px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
+    }
+
+    section {
+        padding: 70px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">ANGEL<span>BITE</span></div>
+
+    <div>
+        <a href="#rules">Правила</a>
+        <a href="#players">Участники</a>
+        <a href="#info">Информация</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="badge">MINECRAFT COMMUNITY</div>
+
+    <h1>ANGELBITE</h1>
+
+    <p>
+        Добро пожаловать в официальное пространство AngelBite.
+        Здесь собраны правила, информация о хаусе и его участниках.
+    </p>
+
+    <a href="#rules" class="button">ПЕРЕЙТИ К ПРАВИЛАМ</a>
+</header>
+
+<section id="rules">
+
+    <div class="section-title">
+        <h2>📜 Правила</h2>
+        <p>Соблюдай правила — и всё будет отлично.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>01 — Уважение</h3>
+            <p>
+                Уважай других участников. Без оскорблений,
+                травли и конфликтов.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>02 — Без грифа</h3>
+            <p>
+                Запрещено ломать чужие постройки,
+                воровать ресурсы и портить территорию.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>03 — Честная игра</h3>
+            <p>
+                Использование читов, багов и запрещённых
+                модификаций запрещено.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>04 — Общая атмосфера</h3>
+            <p>
+                Не мешай другим игрокам и поддерживай
+                комфортную атмосферу в хаусе.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="players">
+
+    <div class="section-title">
+        <h2>👥 Участники</h2>
+        <p>Наш состав</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>👑 Администрация</h3>
+            <p>
+                Здесь можно указать ники владельцев
+                и администрации.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>⭐ Участники</h3>
+            <p>
+                Здесь будут перечислены участники AngelBite.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🌌 Статус</h3>
+            <div class="status">
+                <span class="status-dot"></span>
+                AngelBite online
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="info">
+
+    <div class="section-title">
+        <h2>🌌 Информация</h2>
+        <p>Всё необходимое в одном месте.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🎮 Minecraft</h3>
+            <p>
+                Версия сервера: <b>указать здесь</b>
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🔗 Как попасть</h3>
+            <p>
+                Здесь можно написать IP сервера,
+                Discord или другую информацию.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>✨ AngelBite</h3>
+            <p>
+                Наш хаус. Наша команда. Наша история.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 AngelBite — Minecraft Community
+</footer>
+
+</body>
+</html>
